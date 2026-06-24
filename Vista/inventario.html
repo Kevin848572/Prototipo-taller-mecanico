@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.A.V. - Inventario de Vehículos</title>
+    
+    <!-- Meta etiquetas de SEO y accesibilidad -->
+    <meta name="description" content="Prototipo interactivo de panel administrativo para control de inventario de vehículos con estética Neo-Brutalista Retro-Moderna.">
+    <meta name="author" content="Antigravity UI/UX Team">
+    
+    <!-- Enlace al archivo de diseño personalizado -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. MODELO DE NAVEGACIÓN: TOPBAR RÍGIDA -->
+    <header class="topbar" id="main-header">
+        <div class="logo" onclick="window.location.href='../index.html';" style="cursor: pointer;">
+            <div class="logo-icon">V</div>
+            <span>S.A.V. Corporativo</span>
+        </div>
+        <nav aria-label="Navegación principal">
+            <ul class="nav-links">
+                <li><a href="../index.html" class="nav-link" id="nav-hub">Inicio</a></li>
+                <li><a href="inventario.html" class="nav-link active" id="nav-inv">Inventario</a></li>
+                <li><a href="servicios.html" class="nav-link" id="nav-serv">Servicios</a></li>
+                <li><a href="clientes.html" class="nav-link" id="nav-clie">Clientes</a></li>
+                <li><a href="reportes.html" class="nav-link" id="nav-rep">Reportes</a></li>
+                <li><a href="catalogo.html" class="nav-link" id="nav-cat">Catálogo</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL DE LA PÁGINA -->
+    <main>
+        
+        <!-- ENCABEZADO DE DASHBOARD E INFORMACIÓN CORPORATIVA -->
+        <section class="dashboard-header" id="dashboard-summary">
+            <div class="dashboard-title">
+                <h1>Control de Inventario</h1>
+                <p>Monitoreo en tiempo real de unidades de la agencia</p>
+            </div>
+            
+            <!-- Botones mecánicos de control general -->
+            <div class="dashboard-actions">
+                <button type="button" class="btn btn-secondary" id="btn-print-report" onclick="window.print();">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    Imprimir Reporte
+                </button>
+                <button type="button" class="btn btn-primary" id="btn-add-vehicle" data-admin-only onclick="alert('Funcionalidad de agregar unidad (Solo Prototipo)');">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Ingresar Unidad
+                </button>
+            </div>
+
+            <!-- CONTENEDOR DE ESTADÍSTICAS RÁPIDAS (Widgets Neo-Brutalistas) -->
+            <div class="stats-container" id="quick-stats">
+                <div class="stat-card" id="stat-total-card">
+                    <span class="stat-num">6</span>
+                    <span class="stat-label">Total Vehículos</span>
+                </div>
+                <div class="stat-card stat-available" id="stat-avail-card">
+                    <span class="stat-num">3</span>
+                    <span class="stat-label">Disponibles</span>
+                </div>
+                <div class="stat-card stat-maintenance" id="stat-maint-card">
+                    <span class="stat-num">2</span>
+                    <span class="stat-label">En Taller / Mantenimiento</span>
+                </div>
+                <div class="stat-card" id="stat-res-card" style="border-color: var(--border-color); background-color: var(--accent-yellow);">
+                    <span class="stat-num">1</span>
+                    <span class="stat-label">Reservados</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FILTROS INTERACTIVOS DEL INVENTARIO -->
+        <section class="filters-bar" id="filters-section">
+            <div class="filter-group">
+                <span class="filter-label">Estado de Unidad</span>
+                <select class="filter-select" id="status-filter" aria-label="Filtrar por estado del vehículo">
+                    <option value="all">Ver Todos</option>
+                    <option value="available">Disponible</option>
+                    <option value="maintenance">En Taller</option>
+                    <option value="reserved">Reservado</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <span class="filter-label">Ordenar Por</span>
+                <select class="filter-select" id="sort-filter" aria-label="Ordenar vehículos">
+                    <option value="default">Por Defecto</option>
+                    <option value="low-price">Menor Precio</option>
+                    <option value="high-price">Mayor Precio</option>
+                </select>
+            </div>
+            
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; margin-left: auto;">
+                S.A.V. PROTO V1.0 // VISTA ACTIVA: <span id="active-view-label">INVENTARIO COMPLETO</span>
+            </div>
+        </section>
+
+        <!-- CUADRÍCULA DE VEHÍCULOS (CSS GRID) -->
+        <section class="vehicle-grid" id="inventory-grid" aria-label="Cuadrícula de vehículos en inventario">
+            <!-- Vehículo 1 -->
+            <article class="vehicle-card" data-status="available" data-price="89990" id="card-v-001">
+                <div class="vehicle-img-wrapper">
+                    <div class="vehicle-badge badge-available">
+                        <span>Disponible</span>
+                    </div>
+                    <img src="../img/vehiculo_sedan.png" alt="Imagen de Tesla Model S Plaid" class="vehicle-img" loading="lazy">
+                    <div class="vehicle-price">$89,990</div>
+                </div>
+                <div class="vehicle-content">
+                    <div class="vehicle-header">
+                        <span class="vehicle-brand">Tesla</span>
+                        <h2 class="vehicle-model">Model S Plaid</h2>
+                    </div>
+                    <ul class="vehicle-specs">
+                        <li class="spec-item">
+                            <span class="spec-label">Año</span>
+                            <span class="spec-value">2024</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Motor</span>
+                            <span class="spec-value">Tri-Motor Eléctrico</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Transmisión</span>
+                            <span class="spec-value">Automática</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Kilometraje</span>
+                            <span class="spec-value">1,200 KM</span>
+                        </li>
+                    </ul>
+                    <div class="vehicle-actions">
+                        <button type="button" class="btn btn-sm" onclick="alert('Detalle de Tesla Model S Plaid (ID: v-001)');">
+                            Ver detalles
+                        </button>
+                        <button type="button" class="btn btn-sm btn-primary" data-admin-only onclick="alert('Editar especificaciones de Tesla Model S Plaid');">
+                            Editar
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Vehículo 2 -->
+            <article class="vehicle-card" data-status="reserved" data-price="109250" id="card-v-002">
+                <div class="vehicle-img-wrapper">
+                    <div class="vehicle-badge badge-reserved">
+                        <span>Reservado</span>
+                    </div>
+                    <img src="../img/vehiculo_pickup.png" alt="Imagen de Ford F-150 Raptor R" class="vehicle-img" loading="lazy">
+                    <div class="vehicle-price">$109,250</div>
+                </div>
+                <div class="vehicle-content">
+                    <div class="vehicle-header">
+                        <span class="vehicle-brand">Ford</span>
+                        <h2 class="vehicle-model">F-150 Raptor R</h2>
+                    </div>
+                    <ul class="vehicle-specs">
+                        <li class="spec-item">
+                            <span class="spec-label">Año</span>
+                            <span class="spec-value">2023</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Motor</span>
+                            <span class="spec-value">5.2L V8 Supercharged</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Transmisión</span>
+                            <span class="spec-value">Automática</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Kilometraje</span>
+                            <span class="spec-value">8,500 KM</span>
+                        </li>
+                    </ul>
+                    <div class="vehicle-actions">
+                        <button type="button" class="btn btn-sm" onclick="alert('Detalle de Ford F-150 Raptor R (ID: v-002)');">
+                            Ver detalles
+                        </button>
+                        <button type="button" class="btn btn-sm btn-primary" data-admin-only onclick="alert('Editar especificaciones de Ford F-150 Raptor R');">
+                            Editar
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Vehículo 3 -->
+            <article class="vehicle-card" data-status="maintenance" data-price="131300" id="card-v-003">
+                <div class="vehicle-img-wrapper">
+                    <div class="vehicle-badge badge-maintenance">
+                        <span>En Taller</span>
+                    </div>
+                    <img src="../img/vehiculo_deportivo.png" alt="Imagen de Porsche 911 Carrera S" class="vehicle-img" loading="lazy">
+                    <div class="vehicle-price">$131,300</div>
+                </div>
+                <div class="vehicle-content">
+                    <div class="vehicle-header">
+                        <span class="vehicle-brand">Porsche</span>
+                        <h2 class="vehicle-model">911 Carrera S</h2>
+                    </div>
+                    <ul class="vehicle-specs">
+                        <li class="spec-item">
+                            <span class="spec-label">Año</span>
+                            <span class="spec-value">2022</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Motor</span>
+                            <span class="spec-value">3.0L Twin-Turbo Flat-6</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Transmisión</span>
+                            <span class="spec-value">Manual</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Kilometraje</span>
+                            <span class="spec-value">14,300 KM</span>
+                        </li>
+                    </ul>
+                    <div class="vehicle-actions">
+                        <button type="button" class="btn btn-sm" onclick="alert('Detalle de Porsche 911 Carrera S (ID: v-003)');">
+                            Ver detalles
+                        </button>
+                        <button type="button" class="btn btn-sm btn-primary" data-admin-only onclick="alert('Editar especificaciones de Porsche 911 Carrera S');">
+                            Editar
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Vehículo 4 -->
+            <article class="vehicle-card" data-status="available" data-price="52600" id="card-v-004">
+                <div class="vehicle-img-wrapper">
+                    <div class="vehicle-badge badge-available">
+                        <span>Disponible</span>
+                    </div>
+                    <img src="../img/vehiculo_sedan.png" alt="Imagen de Hyundai Ioniq 6 Limited" class="vehicle-img" loading="lazy">
+                    <div class="vehicle-price">$52,600</div>
+                </div>
+                <div class="vehicle-content">
+                    <div class="vehicle-header">
+                        <span class="vehicle-brand">Hyundai</span>
+                        <h2 class="vehicle-model">Ioniq 6 Limited</h2>
+                    </div>
+                    <ul class="vehicle-specs">
+                        <li class="spec-item">
+                            <span class="spec-label">Año</span>
+                            <span class="spec-value">2024</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Motor</span>
+                            <span class="spec-value">Single Motor Elec.</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Transmisión</span>
+                            <span class="spec-value">Automática</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Kilometraje</span>
+                            <span class="spec-value">350 KM</span>
+                        </li>
+                    </ul>
+                    <div class="vehicle-actions">
+                        <button type="button" class="btn btn-sm" onclick="alert('Detalle de Hyundai Ioniq 6 Limited (ID: v-004)');">
+                            Ver detalles
+                        </button>
+                        <button type="button" class="btn btn-sm btn-primary" data-admin-only onclick="alert('Editar especificaciones de Hyundai Ioniq 6 Limited');">
+                            Editar
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Vehículo 5 -->
+            <article class="vehicle-card" data-status="available" data-price="72100" id="card-v-005">
+                <div class="vehicle-img-wrapper">
+                    <div class="vehicle-badge badge-available">
+                        <span>Disponible</span>
+                    </div>
+                    <img src="../img/vehiculo_pickup.png" alt="Imagen de Toyota Tundra TRD Pro" class="vehicle-img" loading="lazy">
+                    <div class="vehicle-price">$72,100</div>
+                </div>
+                <div class="vehicle-content">
+                    <div class="vehicle-header">
+                        <span class="vehicle-brand">Toyota</span>
+                        <h2 class="vehicle-model">Tundra TRD Pro</h2>
+                    </div>
+                    <ul class="vehicle-specs">
+                        <li class="spec-item">
+                            <span class="spec-label">Año</span>
+                            <span class="spec-value">2023</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Motor</span>
+                            <span class="spec-value">3.4L Twin-Turbo V6</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Transmisión</span>
+                            <span class="spec-value">Automática</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Kilometraje</span>
+                            <span class="spec-value">21,400 KM</span>
+                        </li>
+                    </ul>
+                    <div class="vehicle-actions">
+                        <button type="button" class="btn btn-sm" onclick="alert('Detalle de Toyota Tundra TRD Pro (ID: v-005)');">
+                            Ver detalles
+                        </button>
+                        <button type="button" class="btn btn-sm btn-primary" data-admin-only onclick="alert('Editar especificaciones de Toyota Tundra TRD Pro');">
+                            Editar
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Vehículo 6 -->
+            <article class="vehicle-card" data-status="maintenance" data-price="68300" id="card-v-006">
+                <div class="vehicle-img-wrapper">
+                    <div class="vehicle-badge badge-maintenance">
+                        <span>En Taller</span>
+                    </div>
+                    <img src="../img/vehiculo_deportivo.png" alt="Imagen de Chevrolet Corvette Stingray" class="vehicle-img" loading="lazy">
+                    <div class="vehicle-price">$68,300</div>
+                </div>
+                <div class="vehicle-content">
+                    <div class="vehicle-header">
+                        <span class="vehicle-brand">Chevrolet</span>
+                        <h2 class="vehicle-model">Corvette Stingray</h2>
+                    </div>
+                    <ul class="vehicle-specs">
+                        <li class="spec-item">
+                            <span class="spec-label">Año</span>
+                            <span class="spec-value">2021</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Motor</span>
+                            <span class="spec-value">6.2L V8 DI</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Transmisión</span>
+                            <span class="spec-value">Aut. 8-vel. DCT</span>
+                        </li>
+                        <li class="spec-item">
+                            <span class="spec-label">Kilometraje</span>
+                            <span class="spec-value">32,100 KM</span>
+                        </li>
+                    </ul>
+                    <div class="vehicle-actions">
+                        <button type="button" class="btn btn-sm" onclick="alert('Detalle de Chevrolet Corvette Stingray (ID: v-006)');">
+                            Ver detalles
+                        </button>
+                        <button type="button" class="btn btn-sm btn-primary" data-admin-only onclick="alert('Editar especificaciones de Chevrolet Corvette Stingray');">
+                            Editar
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <!-- FOOTER RÍGIDO BRUTALISTA -->
+    <footer id="main-footer">
+        <div class="footer-content">
+            <div class="footer-brand">Sistema Administrativo de Vehículos</div>
+            <div class="footer-text">PROTO_V1.0 - CONEXIÓN CON BD: DESACTIVADA (DEMO FRONTEND)</div>
+            <div class="footer-text" style="margin-top: 10px;">Diseñado bajo lineamientos Neo-Brutalistas Minimalistas para eficiencia corporativa y fácil portabilidad.</div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVIDAD COMPLEMENTARIA (VANILLA JAVASCRIPT) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const statusFilter = document.getElementById('status-filter');
+            const sortFilter = document.getElementById('sort-filter');
+            const activeViewLabel = document.getElementById('active-view-label');
+            const inventoryGrid = document.getElementById('inventory-grid');
+            const originalCards = Array.from(inventoryGrid.children);
+
+            // Filtro por Estado (Disponible, En Taller, Reservado)
+            function applyFilters() {
+                const statusValue = statusFilter.value;
+                const sortValue = sortFilter.value;
+
+                // Actualizar Etiqueta del Sistema
+                if (statusValue === 'all') {
+                    activeViewLabel.textContent = 'INVENTARIO COMPLETO';
+                } else if (statusValue === 'available') {
+                    activeViewLabel.textContent = 'UNIDADES DISPONIBLES';
+                } else if (statusValue === 'maintenance') {
+                    activeViewLabel.textContent = 'UNIDADES EN MANTENIMIENTO';
+                } else if (statusValue === 'reserved') {
+                    activeViewLabel.textContent = 'UNIDADES APARTADAS / RESERVADAS';
+                }
+
+                // Filtrar elementos de la cuadrícula
+                let filteredCards = originalCards.filter(card => {
+                    if (statusValue === 'all') return true;
+                    return card.getAttribute('data-status') === statusValue;
+                });
+
+                // Ordenar elementos si corresponde
+                if (sortValue === 'low-price') {
+                    filteredCards.sort((a, b) => {
+                        return parseFloat(a.getAttribute('data-price')) - parseFloat(b.getAttribute('data-price'));
+                    });
+                } else if (sortValue === 'high-price') {
+                    filteredCards.sort((a, b) => {
+                        return parseFloat(b.getAttribute('data-price')) - parseFloat(a.getAttribute('data-price'));
+                    });
+                }
+
+                // Volver a renderizar en la cuadrícula de forma limpia
+                inventoryGrid.innerHTML = '';
+                if (filteredCards.length === 0) {
+                    // Estado vacío Neo-Brutalista
+                    const emptyState = document.createElement('div');
+                    emptyState.style.gridColumn = '1 / -1';
+                    emptyState.style.padding = '3rem';
+                    emptyState.style.textAlign = 'center';
+                    emptyState.style.border = 'var(--border-thick)';
+                    emptyState.style.backgroundColor = 'var(--card-bg)';
+                    emptyState.style.boxShadow = 'var(--shadow-medium)';
+                    emptyState.innerHTML = `
+                        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">[!] Sin Coincidencias</h3>
+                        <p style="font-family: var(--font-mono); font-size: 0.9rem;">No se encontraron unidades registradas bajo esta categoría.</p>
+                    `;
+                    inventoryGrid.appendChild(emptyState);
+                } else {
+                    filteredCards.forEach(card => inventoryGrid.appendChild(card));
+                }
+            }
+
+            statusFilter.addEventListener('change', applyFilters);
+            sortFilter.addEventListener('change', applyFilters);
+        });
+    </script>
+    <script src="../Controlador/auth.js" defer></script>
+</body>
+</html>
+
+
+

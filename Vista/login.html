@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.A.V. - Acceso de Administrador</title>
+    <meta name="description" content="Acceso al modo administrador del sistema S.A.V.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <main class="login-shell">
+        <section class="login-hero" aria-label="Información de acceso administrativo">
+            <div>
+                <div class="login-hero__eyebrow">Sistema protegido</div>
+                <h1>Modo administrador</h1>
+                <p>Ingresa para habilitar edición, alta y eliminación de registros en el prototipo S.A.V.</p>
+            </div>
+
+            <div class="login-hero__chip-row" aria-hidden="true">
+                <span class="login-chip">Inventario editable</span>
+                <span class="login-chip">Órdenes internas</span>
+                <span class="login-chip">Reportes extendidos</span>
+                <span class="login-chip">Catálogo con acciones</span>
+            </div>
+
+            <p class="login-footnote">Este acceso es una sesión local del navegador. No reemplaza una autenticación real de servidor, pero sirve para simular el flujo administrativo del prototipo.</p>
+        </section>
+
+        <section class="login-card" aria-label="Formulario de acceso">
+            <div class="login-card__eyebrow">Acceso restringido</div>
+            <h2>Iniciar sesión</h2>
+            <p>Usa las credenciales de demostración para activar el modo admin.</p>
+
+            <form id="admin-login-form" class="login-form">
+                <div class="login-field">
+                    <label for="admin-user">Usuario</label>
+                    <input id="admin-user" name="admin-user" type="text" autocomplete="username" placeholder="admin" required>
+                </div>
+
+                <div class="login-field">
+                    <label for="admin-pass">Contraseña</label>
+                    <input id="admin-pass" name="admin-pass" type="password" autocomplete="current-password" placeholder="SAV-2026!" required>
+                </div>
+
+                <div class="login-options">
+                    <label for="admin-remember">
+                        <input id="admin-remember" type="checkbox">
+                        Mantener sesión
+                    </label>
+                    <a class="login-link" href="../index.html">Volver al inicio</a>
+                </div>
+
+                <div id="login-error" class="login-error" hidden></div>
+
+                <div class="login-actions">
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                    <a href="../index.html" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+
+            <p class="login-footnote">Credenciales de prueba: <strong>admin</strong> / <strong>SAV-2026!</strong></p>
+        </section>
+    </main>
+
+    <script src="../Controlador/auth.js" defer></script>
+</body>
+</html>

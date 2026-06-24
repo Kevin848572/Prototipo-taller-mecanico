@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.A.V. - Catálogo de Repuestos Mecánicos</title>
+    <meta name="description" content="Catálogo de Repuestos Mecánicos - Panel de control S.A.V. con estética Neo-Brutalista Corporativa.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo" onclick="window.location.href='../index.html';" style="cursor: pointer;">
+            <div class="logo-icon" aria-hidden="true">V</div>
+            <span>S.A.V. Corporativo</span>
+        </div>
+        <nav aria-label="Navegación principal">
+            <ul class="nav-links">
+                <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                <li><a href="inventario.html" class="nav-link">Inventario</a></li>
+                <li><a href="servicios.html" class="nav-link">Servicios</a></li>
+                <li><a href="clientes.html" class="nav-link">Clientes</a></li>
+                <li><a href="reportes.html" class="nav-link">Reportes</a></li>
+                <li><a href="catalogo.html" class="nav-link active" aria-current="page">Catálogo</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="catalog-layout-container">
+
+        <aside class="sidebar" aria-label="Filtro por categorías">
+            <h2>Categorías</h2>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="#" class="sidebar-link active" data-category="all">
+                        <span class="sidebar-link-label">Ver Todos</span>
+                        <span class="sidebar-count">8</span>
+                    </a>
+                </li>
+                <li><a href="#" class="sidebar-link" data-category="Motor"><span class="sidebar-link-label">Motor</span><span class="sidebar-count">2</span></a></li>
+                <li><a href="#" class="sidebar-link" data-category="Transmisión"><span class="sidebar-link-label">Transmisión</span><span class="sidebar-count">1</span></a></li>
+                <li><a href="#" class="sidebar-link" data-category="Suspensión y Dirección"><span class="sidebar-link-label">Suspensión y Dirección</span><span class="sidebar-count">1</span></a></li>
+                <li><a href="#" class="sidebar-link" data-category="Frenos"><span class="sidebar-link-label">Frenos</span><span class="sidebar-count">1</span></a></li>
+                <li><a href="#" class="sidebar-link" data-category="Sistema eléctrico"><span class="sidebar-link-label">Sistema eléctrico</span><span class="sidebar-count">1</span></a></li>
+                <li><a href="#" class="sidebar-link" data-category="Refrigeración"><span class="sidebar-link-label">Refrigeración</span><span class="sidebar-count">1</span></a></li>
+                <li><a href="#" class="sidebar-link" data-category="Carrocería"><span class="sidebar-link-label">Carrocería</span><span class="sidebar-count">1</span></a></li>
+            </ul>
+        </aside>
+
+        <section class="catalog-content">
+            <div class="dashboard-header">
+                <div class="dashboard-title">
+                    <h1>Catálogo de repuestos mecánicos</h1>
+                    <p>Consulta, filtros e inserción de refacciones y componentes</p>
+                </div>
+                <div class="dashboard-actions">
+                    <button type="button" class="btn btn-secondary" onclick="window.print();">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                        Imprimir
+                    </button>
+                    <button type="button" class="btn btn-primary" data-admin-only onclick="alert('Insertar nuevo repuesto (prototipo)');">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Insertar
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card stat-total">
+                    <span class="stat-icon stat-icon-total" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+                    <div class="stat-body"><span class="stat-num">8</span><span class="stat-label">Total Repuestos</span></div>
+                </div>
+                <div class="stat-card stat-ok">
+                    <span class="stat-icon stat-icon-ok" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+                    <div class="stat-body"><span class="stat-num">5</span><span class="stat-label">Disponibles</span></div>
+                </div>
+                <div class="stat-card stat-warn">
+                    <span class="stat-icon stat-icon-warn" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+                    <div class="stat-body"><span class="stat-num">2</span><span class="stat-label">Bajo Stock</span></div>
+                </div>
+                <div class="stat-card stat-danger">
+                    <span class="stat-icon stat-icon-danger" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
+                    <div class="stat-body"><span class="stat-num">1</span><span class="stat-label">Agotados</span></div>
+                </div>
+            </div>
+
+            <div class="search-bar-container">
+                <div class="search-input-group">
+                    <div class="search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+                    <input type="text" class="search-input" id="part-search" placeholder="Buscar por código o descripción…" aria-label="Buscar repuestos">
+                </div>
+                <span class="parts-counter" id="parts-count-label">8 de 8 repuestos</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="brutalist-table" id="parts-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Código</th>
+                            <th scope="col">Descripción</th>
+                            <th scope="col">Marca</th>
+                            <th scope="col">Origen</th>
+                            <th scope="col">Categoría</th>
+                            <th scope="col" class="col-price">Precio Venta</th>
+                            <th scope="col" class="col-availability">Disponibilidad</th>
+                            <th scope="col" class="col-img">Imagen</th>
+                            <th scope="col" class="col-actions">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="part-row" data-category="Frenos">
+                            <td class="cell-code">REP-1002</td><td class="cell-desc">Pastillas de Freno Cerámicas Delanteras</td><td class="cell-brand">Brembo</td><td class="cell-origin">Italia</td><td class="cell-cat">Frenos</td><td class="cell-price">$120.00</td><td class="cell-availability"><span class="badge badge-available">Disponible</span></td><td class="cell-img"><button type="button" class="img-btn" onclick="alert('Ver foto de REP-1002 (prototipo)');" aria-label="Ver imagen de Pastillas de Freno Cerámicas Delanteras"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button></td><td class="cell-actions"><button type="button" class="btn btn-sm btn-edit" data-admin-only onclick="alert('Editar REP-1002 (prototipo)');">Editar</button><button type="button" class="btn btn-sm btn-danger" data-admin-only onclick="alert('Eliminar REP-1002 (prototipo)');">Eliminar</button></td>
+                        </tr>
+                        <tr class="part-row" data-category="Motor">
+                            <td class="cell-code">REP-4091</td><td class="cell-desc">Filtro de Aceite Sintético de Alto Flujo</td><td class="cell-brand">Mobil 1</td><td class="cell-origin">EUA</td><td class="cell-cat">Motor</td><td class="cell-price">$18.50</td><td class="cell-availability"><span class="badge badge-available">Disponible</span></td><td class="cell-img"><button type="button" class="img-btn" onclick="alert('Ver foto de REP-4091 (prototipo)');" aria-label="Ver imagen de Filtro de Aceite Sintético de Alto Flujo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button></td><td class="cell-actions"><button type="button" class="btn btn-sm btn-edit" data-admin-only onclick="alert('Editar REP-4091 (prototipo)');">Editar</button><button type="button" class="btn btn-sm btn-danger" data-admin-only onclick="alert('Eliminar REP-4091 (prototipo)');">Eliminar</button></td>
+                        </tr>
+                        <tr class="part-row" data-category="Suspensión y Dirección">
+                            <td class="cell-code">REP-3301</td><td class="cell-desc">Amortiguador de Suspensión Deportivo Delantero</td><td class="cell-brand">Bilstein B6</td><td class="cell-origin">Alemania</td><td class="cell-cat">Suspensión y Dirección</td><td class="cell-price">$145.00</td><td class="cell-availability"><span class="badge badge-available">Disponible</span></td><td class="cell-img"><button type="button" class="img-btn" onclick="alert('Ver foto de REP-3301 (prototipo)');" aria-label="Ver imagen de Amortiguador de Suspensión Deportivo Delantero"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button></td><td class="cell-actions"><button type="button" class="btn btn-sm btn-edit" data-admin-only onclick="alert('Editar REP-3301 (prototipo)');">Editar</button><button type="button" class="btn btn-sm btn-danger" data-admin-only onclick="alert('Eliminar REP-3301 (prototipo)');">Eliminar</button></td>
+                        </tr>
+                        <tr class="part-row" data-category="Motor">
+                            <td class="cell-code">REP-8821</td><td class="cell-desc">Bandeja de Cárter de Motor de Aluminio</td><td class="cell-brand">OEM Toyota</td><td class="cell-origin">Japón</td><td class="cell-cat">Motor</td><td class="cell-price">$95.00</td><td class="cell-availability"><span class="badge badge-agotado">Agotado</span></td><td class="cell-img"><button type="button" class="img-btn" onclick="alert('Ver foto de REP-8821 (prototipo)');" aria-label="Ver imagen de Bandeja de Cárter de Motor de Aluminio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button></td><td class="cell-actions"><button type="button" class="btn btn-sm btn-edit" data-admin-only onclick="alert('Editar REP-8821 (prototipo)');">Editar</button><button type="button" class="btn btn-sm btn-danger" data-admin-only onclick="alert('Eliminar REP-8821 (prototipo)');">Eliminar</button></td>
+                        </tr>
+                        <tr class="part-row" data-category="Transmisión">
+                            <td class="cell-code">REP-5590</td><td class="cell-desc">Kit de Embrague Reforzado Completo</td><td class="cell-brand">LUK</td><td class="cell-origin">Alemania</td><td class="cell-cat">Transmisión</td><td class="cell-price">$320.00</td><td class="cell-availability"><span class="badge badge-bajo-stock">Bajo Stock</span></td><td class="cell-img"><button type="button" class="img-btn" onclick="alert('Ver foto de REP-5590 (prototipo)');" aria-label="Ver imagen de Kit de Embrague Reforzado Completo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button></td><td class="cell-actions"><button type="button" class="btn btn-sm btn-edit" data-admin-only onclick="alert('Editar REP-5590 (prototipo)');">Editar</button><button type="button" class="btn btn-sm btn-danger" data-admin-only onclick="alert('Eliminar REP-5590 (prototipo)');">Eliminar</button></td>
+                        </tr>
+                        <tr class="part-row" data-category="Refrigeración">
+                            <td class="cell-code">REP-6612</td><td class="cell-desc">Radiador de Aluminio de Doble Núcleo</td><td class="cell-brand">Mishimoto</td><td class="cell-origin">EUA</td><td class="cell-cat">Refrigeración</td><td class="cell-price">$280.00</td><td class="cell-availability"><span class="badge badge-available">Disponible</span></td><td class="cell-img"><button type="button" class="img-btn" onclick="alert('Ver foto de REP-6612 (prototipo)');" aria-label="Ver imagen de Radiador de Aluminio de Doble Núcleo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button></td><td class="cell-actions"><button type="button" class="btn btn-sm btn-edit" data-admin-only onclick="alert('Editar REP-6612 (prototipo)');">Editar</button><button type="button" class="btn btn-sm btn-danger" data-admin-only onclick="alert('Eliminar REP-6612 (prototipo)');">Eliminar</button></td>
+                        </tr>
+                        <tr class="part-row" data-category="Sistema eléctrico">
+                            <td class="cell-code">REP-7704</td><td class="cell-desc">Alternador de Alta Capacidad 140A</td><td class="cell-brand">Bosch</td><td class="cell-origin">Alemania</td><td class="cell-cat">Sistema eléctrico</td><td class="cell-price">$185.00</td><td class="cell-availability"><span class="badge badge-available">Disponible</span></td><td class="cell-img"><button type="button" class="img-btn" onclick="alert('Ver foto de REP-7704 (prototipo)');" aria-label="Ver imagen de Alternador de Alta Capacidad 140A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button></td><td class="cell-actions"><button type="button" class="btn btn-sm btn-edit" data-admin-only onclick="alert('Editar REP-7704 (prototipo)');">Editar</button><button type="button" class="btn btn-sm btn-danger" data-admin-only onclick="alert('Eliminar REP-7704 (prototipo)');">Eliminar</button></td>
+                        </tr>
+                        <tr class="part-row" data-category="Carrocería">
+                            <td class="cell-code">REP-9002</td><td class="cell-desc">Guardabarros Delantero Izquierdo</td><td class="cell-brand">OEM Ford</td><td class="cell-origin">EUA</td><td class="cell-cat">Carrocería</td><td class="cell-price">$110.00</td><td class="cell-availability"><span class="badge badge-bajo-stock">Bajo Stock</span></td><td class="cell-img"><button type="button" class="img-btn" onclick="alert('Ver foto de REP-9002 (prototipo)');" aria-label="Ver imagen de Guardabarros Delantero Izquierdo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button></td><td class="cell-actions"><button type="button" class="btn btn-sm btn-edit" data-admin-only onclick="alert('Editar REP-9002 (prototipo)');">Editar</button><button type="button" class="btn btn-sm btn-danger" data-admin-only onclick="alert('Eliminar REP-9002 (prototipo)');">Eliminar</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">Sistema Administrativo de Vehículos</div>
+            <div class="footer-text">PROTO_v1.0 - Demo Frontend | Neo-Brutalismo Corporativo</div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('part-search');
+            const categoryLinks = document.querySelectorAll('.sidebar-link');
+            const partRows = document.querySelectorAll('.part-row');
+            const partsCountLabel = document.getElementById('parts-count-label');
+            let activeCategory = 'all';
+
+            function filterParts() {
+                const searchVal = searchInput.value.toLowerCase();
+                let visibleCount = 0;
+                const totalCount = partRows.length;
+
+                partRows.forEach(row => {
+                    const codeText = row.querySelector('.cell-code').textContent.toLowerCase();
+                    const descText = row.querySelector('.cell-desc').textContent.toLowerCase();
+                    const rowCategory = row.getAttribute('data-category');
+                    const matchesSearch = codeText.includes(searchVal) || descText.includes(searchVal);
+                    const matchesCategory = (activeCategory === 'all') || (rowCategory === activeCategory);
+
+                    row.style.display = (matchesSearch && matchesCategory) ? '' : 'none';
+                    if (matchesSearch && matchesCategory) visibleCount++;
+                });
+
+                partsCountLabel.textContent = `${visibleCount} de ${totalCount} repuestos`;
+            }
+
+            searchInput.addEventListener('input', filterParts);
+            categoryLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    categoryLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    activeCategory = link.getAttribute('data-category');
+                    filterParts();
+                });
+            });
+        });
+    </script>
+
+    <script src="../Controlador/auth.js" defer></script>
+</body>
+</html>
