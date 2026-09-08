@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <style>
+      .blueprint-line { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .blueprint-thick { stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .blueprint-dashed { stroke: currentColor; stroke-width: 1; stroke-dasharray: 4 4; }
+      .blueprint-dim { stroke: currentColor; stroke-width: 0.8; opacity: 0.4; }
+      .blueprint-fill { fill: currentColor; }
+    </style>
+  </defs>
+
+  <!-- ==========================================
+       VEHÍCULO 1: SUPERDEPORTIVO / COUPÉ GT
+       (Posición: Arriba Izquierda)
+       ========================================== -->
+  <g transform="translate(60, 40)">
+    <!-- Silueta Carrocería Deportiva -->
+    <path class="blueprint-thick" d="M 10 90 C 25 80, 50 78, 80 75 C 110 50, 160 30, 210 30 C 260 30, 290 55, 310 75 C 330 76, 350 78, 360 85 C 365 89, 362 95, 350 95 L 305 95 C 300 78, 280 65, 260 65 C 240 65, 220 78, 215 95 L 125 95 C 120 78, 100 65, 80 65 C 60 65, 40 78, 35 95 L 10 95 Z"/>
+    
+    <!-- Ventanas y Techo -->
+    <path class="blueprint-line" d="M 120 72 C 145 52, 175 40, 205 38 C 245 38, 270 55, 282 72 Z"/>
+    <!-- Pilar de Ventana -->
+    <line class="blueprint-line" x1="200" y1="38" x2="202" y2="72"/>
+    
+    <!-- Rueda Delantera -->
+    <circle class="blueprint-thick" cx="80" cy="95" r="22"/>
+    <circle class="blueprint-line" cx="80" cy="95" r="14"/>
+    <circle class="blueprint-dashed" cx="80" cy="95" r="7"/>
+    <!-- Rueda Trasera -->
+    <circle class="blueprint-thick" cx="260" cy="95" r="22"/>
+    <circle class="blueprint-line" cx="260" cy="95" r="14"/>
+    <circle class="blueprint-dashed" cx="260" cy="95" r="7"/>
+
+    <!-- Spoiler y Luces Traseras / Delanteras -->
+    <line class="blueprint-thick" x1="12" y1="76" x2="6" y2="72"/>
+    <line class="blueprint-thick" x1="3" y1="72" x2="16" y2="72"/>
+    <path class="blueprint-line" d="M 345 83 L 358 87 L 345 89 Z"/>
+    
+    <!-- Líneas de Aerodinámica / Flujo de Viento -->
+    <path class="blueprint-dashed" d="M -20 60 C 30 60, 60 45, 120 20 C 180 -5, 260 0, 320 40 C 350 60, 390 65, 420 65"/>
+    <path class="blueprint-dim" d="M -10 75 C 30 75, 70 65, 100 45"/>
+    <text x="180" y="115" class="blueprint-fill" font-family="'Space Mono', monospace" font-size="9" font-weight="bold" letter-spacing="1">GT COUPE // AERO SPECS</text>
+  </g>
+
+  <!-- ==========================================
+       VEHÍCULO 2: SEDÁN AERODINÁMICO / EV FASTBACK
+       (Posición: Abajo Derecha)
+       ========================================== -->
+  <g transform="translate(420, 380)">
+    <!-- Silueta Sedán Moderno -->
+    <path class="blueprint-thick" d="M 10 90 C 25 82, 50 80, 75 78 C 105 52, 145 35, 195 32 C 250 32, 285 50, 315 75 C 335 77, 355 80, 365 87 C 370 91, 365 95, 355 95 L 305 95 C 300 78, 280 65, 260 65 C 240 65, 220 78, 215 95 L 125 95 C 120 78, 100 65, 80 65 C 60 65, 40 78, 35 95 L 10 95 Z"/>
+    
+    <!-- Línea de Cristal y Puertas -->
+    <path class="blueprint-line" d="M 115 72 C 140 50, 175 40, 205 38 C 240 38, 275 52, 290 72 Z"/>
+    <line class="blueprint-line" x1="185" y1="40" x2="185" y2="72"/>
+    <line class="blueprint-line" x1="185" y1="72" x2="185" y2="92"/>
+    <line class="blueprint-line" x1="240" y1="44" x2="240" y2="92"/>
+    
+    <!-- Ruedas R19 / R20 -->
+    <circle class="blueprint-thick" cx="80" cy="95" r="22"/>
+    <circle class="blueprint-line" cx="80" cy="95" r="13"/>
+    <circle class="blueprint-dashed" cx="80" cy="95" r="6"/>
+    
+    <circle class="blueprint-thick" cx="260" cy="95" r="22"/>
+    <circle class="blueprint-line" cx="260" cy="95" r="13"/>
+    <circle class="blueprint-dashed" cx="260" cy="95" r="6"/>
+
+    <path class="blueprint-line" d="M 352 83 L 364 87 L 350 88"/>
+    <text x="180" y="115" class="blueprint-fill" font-family="'Space Mono', monospace" font-size="9" font-weight="bold" letter-spacing="1">SEDAN EV // DUAL MOTOR</text>
+  </g>
+
+  <!-- ==========================================
+       VEHÍCULO 3: PICKUP TRUCK 4x4
+       (Posición: Arriba Derecha)
+       ========================================== -->
+  <g transform="translate(430, 60)">
+    <!-- Silueta Camioneta Pickup -->
+    <path class="blueprint-thick" d="M 10 90 L 10 55 L 90 55 L 95 55 C 105 35, 125 25, 155 25 L 235 25 C 245 25, 255 35, 265 55 L 335 55 C 342 55, 348 62, 350 72 L 350 95 L 305 95 C 300 74, 276 60, 255 60 C 234 60, 210 74, 205 95 L 125 95 C 120 74, 96 60, 75 60 C 54 60, 30 74, 25 95 Z"/>
+    
+    <!-- Ventanas de la Cabina -->
+    <path class="blueprint-line" d="M 145 32 L 230 32 C 236 32, 245 40, 250 52 L 132 52 C 137 40, 140 32, 145 32 Z"/>
+    <line class="blueprint-line" x1="190" y1="32" x2="190" y2="52"/>
+    
+    <!-- Barra antivuelco y caja trasera -->
+    <line class="blueprint-line" x1="85" y1="55" x2="85" y2="85"/>
+    <line class="blueprint-dashed" x1="15" y1="65" x2="85" y2="65"/>
+
+    <!-- Ruedas All-Terrain Grandes -->
+    <circle class="blueprint-thick" cx="75" cy="95" r="26"/>
+    <circle class="blueprint-line" cx="75" cy="95" r="16"/>
+    <circle class="blueprint-dashed" cx="75" cy="95" r="8"/>
+
+    <circle class="blueprint-thick" cx="255" cy="95" r="26"/>
+    <circle class="blueprint-line" cx="255" cy="95" r="16"/>
+    <circle class="blueprint-dashed" cx="255" cy="95" r="8"/>
+    <text x="180" y="125" class="blueprint-fill" font-family="'Space Mono', monospace" font-size="9" font-weight="bold" letter-spacing="1">4X4 TRUCK // CHASSIS V8</text>
+  </g>
+
+  <!-- ==========================================
+       ELEMENTOS MECÁNICOS TALLER (Pistón, Turbocompresor, Caliper de Freno)
+       ========================================== -->
+       
+  <!-- Turbocompresor (Centro-Izquierda) -->
+  <g transform="translate(60, 260)">
+    <circle class="blueprint-thick" cx="60" cy="60" r="45"/>
+    <circle class="blueprint-line" cx="60" cy="60" r="30"/>
+    <circle class="blueprint-thick" cx="60" cy="60" r="12"/>
+    <path class="blueprint-line" d="M 60 15 C 80 15, 115 35, 125 65 L 145 55 L 145 85 L 115 85 C 105 100, 85 105, 60 105 C 35 105, 15 85, 15 60 C 15 35, 35 15, 60 15 Z"/>
+    <!-- Aspas de la Turbina -->
+    <line class="blueprint-line" x1="60" y1="30" x2="60" y2="48"/>
+    <line class="blueprint-line" x1="60" y1="72" x2="60" y2="90"/>
+    <line class="blueprint-line" x1="30" y1="60" x2="48" y2="60"/>
+    <line class="blueprint-line" x1="72" y1="60" x2="90" y2="60"/>
+    <line class="blueprint-line" x1="39" y1="39" x2="52" y2="52"/>
+    <line class="blueprint-line" x1="68" y1="68" x2="81" y2="81"/>
+    <line class="blueprint-line" x1="81" y1="39" x2="68" y2="52"/>
+    <line class="blueprint-line" x1="52" y1="68" x2="39" y2="81"/>
+    <text x="25" y="125" class="blueprint-fill" font-family="'Space Mono', monospace" font-size="8.5" font-weight="bold">TURBOCHARGER // TWIN-SCROLL</text>
+  </g>
+
+  <!-- Pistón y Biela (Centro-Derecha) -->
+  <g transform="translate(260, 240)">
+    <!-- Cabeza del Pistón -->
+    <rect class="blueprint-thick" x="40" y="20" width="50" height="40" rx="3"/>
+    <line class="blueprint-line" x1="40" y1="30" x2="90" y2="30"/>
+    <line class="blueprint-line" x1="40" y1="36" x2="90" y2="36"/>
+    <line class="blueprint-line" x1="40" y1="42" x2="90" y2="42"/>
+    <circle class="blueprint-thick" cx="65" cy="50" r="6"/>
+    <!-- Biela -->
+    <path class="blueprint-thick" d="M 62 56 L 58 105 C 50 108, 48 122, 58 128 C 68 134, 80 128, 80 118 L 74 105 L 68 56 Z"/>
+    <circle class="blueprint-line" cx="65" cy="120" r="8"/>
+    <circle class="blueprint-dashed" cx="65" cy="120" r="14"/>
+    <text x="35" y="150" class="blueprint-fill" font-family="'Space Mono', monospace" font-size="8.5" font-weight="bold">PISTON V8 // SPEC-R</text>
+  </g>
+
+  <!-- Disco de Freno Perforado Ventilado (Centro) -->
+  <g transform="translate(480, 220)">
+    <circle class="blueprint-thick" cx="60" cy="60" r="48"/>
+    <circle class="blueprint-line" cx="60" cy="60" r="38"/>
+    <circle class="blueprint-thick" cx="60" cy="60" r="18"/>
+    <!-- Perforaciones del disco -->
+    <circle class="blueprint-fill" cx="42" cy="40" r="2"/>
+    <circle class="blueprint-fill" cx="50" cy="34" r="2"/>
+    <circle class="blueprint-fill" cx="72" cy="35" r="2"/>
+    <circle class="blueprint-fill" cx="80" cy="44" r="2"/>
+    <circle class="blueprint-fill" cx="82" cy="74" r="2"/>
+    <circle class="blueprint-fill" cx="72" cy="84" r="2"/>
+    <circle class="blueprint-fill" cx="44" cy="80" r="2"/>
+    <circle class="blueprint-fill" cx="36" cy="68" r="2"/>
+    <!-- Caliper Brembo -->
+    <path class="blueprint-thick" d="M 75 25 C 95 35, 110 55, 110 75 C 105 85, 95 85, 88 80 L 82 55 L 75 25 Z"/>
+    <text x="25" y="125" class="blueprint-fill" font-family="'Space Mono', monospace" font-size="8.5" font-weight="bold">CARBON-CERAMIC ROTOR</text>
+  </g>
+
+  <!-- Velocímetro / Tacómetro Analógico (Abajo Izquierda) -->
+  <g transform="translate(90, 430)">
+    <path class="blueprint-thick" d="M 20 80 A 50 50 0 1 1 100 80"/>
+    <circle class="blueprint-thick" cx="60" cy="60" r="8"/>
+    <line class="blueprint-thick" x1="60" y1="60" x2="85" y2="35"/>
+    <!-- Marcas del tacómetro -->
+    <line class="blueprint-line" x1="22" y1="50" x2="30" y2="52"/>
+    <line class="blueprint-line" x1="32" y1="30" x2="38" y2="36"/>
+    <line class="blueprint-line" x1="60" y1="18" x2="60" y2="28"/>
+    <line class="blueprint-line" x1="88" y1="30" x2="82" y2="36"/>
+    <line class="blueprint-line" x1="98" y1="50" x2="90" y2="52"/>
+    <text x="35" y="95" class="blueprint-fill" font-family="'Space Mono', monospace" font-size="8.5" font-weight="bold">RPM X 1000 // 8500 MAX</text>
+  </g>
+
+  <!-- Marcas Técnicas de Ajuste / Cuadrícula Blueprint de Fondo -->
+  <g class="blueprint-dim">
+    <line x1="0" y1="150" x2="800" y2="150" class="blueprint-dashed"/>
+    <line x1="0" y1="370" x2="800" y2="370" class="blueprint-dashed"/>
+    <line x1="400" y1="0" x2="400" y2="600" class="blueprint-dashed"/>
+    
+    <!-- Cruces de alineación CAD -->
+    <g transform="translate(20, 20)"><line x1="-6" y1="0" x2="6" y2="0" class="blueprint-line"/><line x1="0" y1="-6" x2="0" y2="6" class="blueprint-line"/></g>
+    <g transform="translate(780, 20)"><line x1="-6" y1="0" x2="6" y2="0" class="blueprint-line"/><line x1="0" y1="-6" x2="0" y2="6" class="blueprint-line"/></g>
+    <g transform="translate(20, 580)"><line x1="-6" y1="0" x2="6" y2="0" class="blueprint-line"/><line x1="0" y1="-6" x2="0" y2="6" class="blueprint-line"/></g>
+    <g transform="translate(780, 580)"><line x1="-6" y1="0" x2="6" y2="0" class="blueprint-line"/><line x1="0" y1="-6" x2="0" y2="6" class="blueprint-line"/></g>
+  </g>
+
+</svg>

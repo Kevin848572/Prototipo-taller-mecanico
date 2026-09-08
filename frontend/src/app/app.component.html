@@ -1,0 +1,29 @@
+<!-- CABECERA PRINCIPAL Y NAVEGACIÓN -->
+<app-header
+  (openLogin)="showLoginModal = true"
+  (openSettings)="showSettingsModal = true">
+</app-header>
+
+<!-- CONTENIDO DE LA PÁGINA ACTIVA -->
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<!-- MODALES -->
+@if (showLoginModal) {
+  <app-login-modal (close)="showLoginModal = false"></app-login-modal>
+}
+
+@if (showSettingsModal) {
+  <app-settings-modal (close)="showSettingsModal = false"></app-settings-modal>
+}
+
+<!-- CONTENEDOR DE NOTIFICACIONES TOAST -->
+<div class="toast-container" aria-live="polite">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <div class="toast" [ngClass]="'toast-' + toast.tipo" (click)="toastService.remove(toast.id)" role="alert">
+      <div class="toast-title">{{ toast.titulo }}</div>
+      <div class="toast-msg">{{ toast.mensaje }}</div>
+    </div>
+  }
+</div>

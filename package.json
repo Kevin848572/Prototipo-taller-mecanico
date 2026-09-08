@@ -1,0 +1,22 @@
+{
+  "name": "sav-taller-mecanico",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sistema Administrativo de Vehículos (S.A.V.) - Taller Mecánico con Angular 18, pnpm y PostgREST",
+  "scripts": {
+    "start": "pnpm --dir frontend start",
+    "dev": "pnpm --dir frontend start",
+    "build": "pnpm --dir frontend build",
+    "postgrest:up": "docker compose -f backend/docker-compose.yml up -d",
+    "postgrest:down": "docker compose -f backend/docker-compose.yml down"
+  },
+  "keywords": [
+    "angular",
+    "postgrest",
+    "pnpm",
+    "workshop",
+    "neo-brutalism"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}
