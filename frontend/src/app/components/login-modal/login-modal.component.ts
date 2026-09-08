@@ -32,6 +32,11 @@ import { ToastService } from '../../services/toast.service';
               <label class="form-label">Contraseña</label>
               <input type="password" class="form-input" [(ngModel)]="password" name="password" required autocomplete="current-password" placeholder="••••••••">
             </div>
+
+            <div class="form-group" style="display: flex; align-items: center; gap: 0.6rem; margin-top: 0.5rem;">
+              <input type="checkbox" id="adminRemember" [(ngModel)]="rememberMe" name="rememberMe" style="width: 18px; height: 18px; accent-color: var(--accent-sage); cursor: pointer;">
+              <label for="adminRemember" class="form-label" style="margin-bottom: 0; cursor: pointer; font-size: 0.85rem;">Mantener sesión iniciada (Recordar)</label>
+            </div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" (click)="close.emit()">Cancelar</button>
@@ -46,6 +51,7 @@ export class LoginModalComponent {
   @Output() close = new EventEmitter<void>();
   username = 'admin';
   password = '';
+  rememberMe = true;
 
   constructor(
     private auth: AuthService,
@@ -53,7 +59,7 @@ export class LoginModalComponent {
   ) {}
 
   submitLogin() {
-    const res = this.auth.login(this.username, this.password);
+    const res = this.auth.login(this.username, this.password, this.rememberMe);
     if (res.success) {
       this.toast.show('success', 'Bienvenido', res.message);
       this.close.emit();

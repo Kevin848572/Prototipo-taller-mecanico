@@ -15,9 +15,9 @@ export class AuthService {
   }
 
   checkSession(): boolean {
-    if (typeof window !== 'undefined' && window.sessionStorage) {
-      const isAuth = sessionStorage.getItem(this.ADMIN_KEY) === '1';
-      const user = sessionStorage.getItem(this.ADMIN_USER_KEY) || 'Administrador';
+    if (typeof window !== 'undefined') {
+      const isAuth = sessionStorage.getItem(this.ADMIN_KEY) === '1' || localStorage.getItem(this.ADMIN_KEY) === '1';
+      const user = sessionStorage.getItem(this.ADMIN_USER_KEY) || localStorage.getItem(this.ADMIN_USER_KEY) || 'Administrador';
       this.isAdmin.set(isAuth);
       this.currentUser.set(isAuth ? user : 'Visitante');
       return isAuth;
@@ -25,11 +25,18 @@ export class AuthService {
     return false;
   }
 
-  login(username: string, password: string): { success: boolean; message: string } {
+  login(username: string, password: string, remember: boolean = false): { success: boolean; message: string } {
     if (username.trim().toLowerCase() === 'admin' && password === 'SAV-2026!') {
-      if (typeof window !== 'undefined' && window.sessionStorage) {
+      if (typeof window !== 'undefined') {
         sessionStorage.setItem(this.ADMIN_KEY, '1');
         sessionStorage.setItem(this.ADMIN_USER_KEY, 'Administrador');
+        if (remember) {
+          localStorage.setItem(this.ADMIN_KEY, '1');
+          localStorage.setItem(this.ADMIN_USER_KEY, 'Administrador');
+        } else {
+          localStorage.removeItem(this.ADMIN_KEY);
+          localStorage.removeItem(this.ADMIN_USER_KEY);
+        }
       }
       this.isAdmin.set(true);
       this.currentUser.set('Administrador');
@@ -39,9 +46,11 @@ export class AuthService {
   }
 
   logout(): void {
-    if (typeof window !== 'undefined' && window.sessionStorage) {
+    if (typeof window !== 'undefined') {
       sessionStorage.removeItem(this.ADMIN_KEY);
       sessionStorage.removeItem(this.ADMIN_USER_KEY);
+      localStorage.removeItem(this.ADMIN_KEY);
+      localStorage.removeItem(this.ADMIN_USER_KEY);
     }
     this.isAdmin.set(false);
     this.currentUser.set('Visitante');
